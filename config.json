@@ -1,0 +1,28 @@
+{
+  "api_url": "https://api.open-meteo.com/v1/forecast",
+  "archive_url": "https://archive-api.open-meteo.com/v1/archive",
+  "database": "weather.db",
+  "raw_dir": "raw",
+  "past_days": 1,
+  "forecast_days": 3,
+  "stale_after_hours": 24,
+  "locations": [
+    {"name": "bristol", "latitude": 51.4545, "longitude": -2.5879}
+  ],
+  "variables": [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "precipitation",
+    "pressure_msl",
+    "wind_speed_10m",
+    "wind_gusts_10m"
+  ],
+  "valid_ranges": {
+    "temperature_2m": [-30, 45],
+    "relative_humidity_2m": [0, 100],
+    "precipitation": [0, 150],
+    "pressure_msl": [920, 1060],
+    "wind_speed_10m": [0, 200],
+    "wind_gusts_10m": [0, 250]
+  }
+}
