@@ -1,0 +1,42 @@
+# Save this in your repository as .github/workflows/weather.yml
+name: Fetch weather
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"  # 00:23, 06:23, 12:23 and 18:23 UTC
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: write  # lets the job save raw files to the repository
+
+concurrency:
+  group: weather  # never run two fetches at once
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch the forecast
+        run: python3 pipeline.py
+
+      - name: Save raw files
+        if: always()  # keep what worked even if one location failed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw
+          if git diff --cached --quiet; then
+            echo "Nothing new to save"
+            exit 0
+          fi
+          git commit -m "Add weather data"
+          git pull --rebase
+          git push
+
+      - name: Check data quality
+        run: |
+          python3 pipeline.py --replay
+          python3 pipeline.py --check
